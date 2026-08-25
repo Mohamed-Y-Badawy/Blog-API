@@ -99,6 +99,7 @@ The entities are mapped using JPA relationships and managed through Spring Data 
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
+| GET | `/api/posts/{postId}/comments/{commentId}` | Get comment by ID |
 | GET | `/api/posts/{postId}/comments` | Get comments for a post |
 | POST | `/api/posts/{postId}/comments` | Add a comment |
 | PUT | `/api/posts/{postId}/comments/{commentId}` | Update a comment |
