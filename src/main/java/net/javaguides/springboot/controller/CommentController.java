@@ -1,6 +1,7 @@
 package net.javaguides.springboot.controller;
 
 
+import jakarta.validation.Valid;
 import net.javaguides.springboot.payload.CommentDto;
 import net.javaguides.springboot.service.CommentService;
 import org.springframework.http.HttpStatus;
@@ -20,7 +21,7 @@ public class CommentController {
     }
     @PostMapping("/posts/{postId}/comments")
     ResponseEntity<CommentDto> createComment(@PathVariable(value = "postId") long postId,
-                                             @RequestBody CommentDto commentDto){
+                                             @Valid @RequestBody CommentDto commentDto){
         return new ResponseEntity<>(commentService.createComment(postId,commentDto), HttpStatus.CREATED);
     }
 
@@ -38,7 +39,7 @@ public class CommentController {
     @PutMapping("/posts/{postId}/comments/{commentId}")
     public ResponseEntity<CommentDto> updateCommentById(@PathVariable(value = "postId") Long postId,
                                                         @PathVariable(value = "commentId") Long commentId,
-                                                        @RequestBody CommentDto commentRequest){
+                                                       @Valid @RequestBody CommentDto commentRequest){
         CommentDto updatedComment=commentService.updateCommentById(postId, commentId, commentRequest);
         return new ResponseEntity<>(updatedComment,HttpStatus.OK);
     }

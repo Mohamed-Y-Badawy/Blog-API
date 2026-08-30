@@ -1,5 +1,6 @@
 package net.javaguides.springboot.controller;
 
+import jakarta.validation.Valid;
 import net.javaguides.springboot.payload.PostDto;
 import net.javaguides.springboot.payload.PostResponse;
 import net.javaguides.springboot.service.PostService;
@@ -19,7 +20,7 @@ public class PostController {
         this.postService = postService;
     }
     @PostMapping
-   public ResponseEntity<PostDto> createPost(@RequestBody PostDto postDto){
+   public ResponseEntity<PostDto> createPost(@Valid @RequestBody PostDto postDto){
     return new ResponseEntity<>(postService.createPost(postDto), HttpStatus.CREATED);
    }
    @GetMapping
@@ -36,7 +37,7 @@ public class PostController {
         return ResponseEntity.ok(postService.getPostById(id));
    }
    @PutMapping("/{id}")
-   public ResponseEntity<PostDto> updatePost(@RequestBody PostDto postDto,@PathVariable(name = "id") long id){
+   public ResponseEntity<PostDto> updatePost(@Valid @RequestBody PostDto postDto,@PathVariable(name = "id") long id){
         return new ResponseEntity<>(postService.updatePost(postDto,id),HttpStatus.OK);
    }
    @DeleteMapping("/{id}")
