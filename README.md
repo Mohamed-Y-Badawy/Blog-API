@@ -46,6 +46,7 @@ The project follows a layered architecture to keep the code organized, maintaina
 - **Entity** — Represents database entities and their relationships.
 - **Payload** — Handles data transfer between the API and clients.
 - **Exception** — Provides centralized exception handling.
+- **Security** - Provide authentication services for users.
 
 ## 📂 Project Structure
 
@@ -59,6 +60,7 @@ The project follows a layered architecture to keep the code organized, maintaina
                 ├── entity
                 ├── payload
                 ├── exception
+                ├── security
                 └── config
 
 ##  Database
@@ -81,7 +83,7 @@ The entities are mapped using JPA relationships and managed through Spring Data 
 |--------|----------|-------------|
 | GET | `/api/users` | Get all users |
 | GET | `/api/users/{id}` | Get user by ID |
-| POST | `/api/users` | Create a new user |
+| POST | `/api/auth/register` | Create a new user |
 | PUT | `/api/users/{id}` | Update a user |
 | DELETE | `/api/users/{id}` | Delete a user |
 
